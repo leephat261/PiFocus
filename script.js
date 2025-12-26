@@ -1,7 +1,7 @@
 // --- CẤU HÌNH ---
 const modes = {
-    focus: 0.05,
-    short: 0.05,
+    focus: 25,
+    short: 5,
     long: 15
 };
 
@@ -245,4 +245,5 @@ function renderStats() {
 }
 
 updateDisplay();
+
 renderStats();
