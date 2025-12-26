@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pi Focus - Auto Flow</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&family=Segoe+UI:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="card timer-card">
+        <div class="card-header">
+            <i class="fa-solid fa-clock"></i> <span>Pi Focus</span>
+        </div>
+
+        <div class="tabs-container">
+            <button class="btn-tab active" id="btn-focus" onclick="switchMode('focus')">Focus</button>
+            <button class="btn-tab" id="btn-short" onclick="switchMode('short')">Short</button>
+            <button class="btn-tab" id="btn-long" onclick="switchMode('long')">Long</button>
+        </div>
+
+        <div class="timer-display" id="timer">25:00</div>
+
+        <button class="btn-primary" id="btn-toggle" onclick="toggleTimer()">
+            START
+        </button>
+    </div>
+
+    <div class="card streak-card">
+        <div class="card-header">
+            <i class="fa-solid fa-fire-flame-curved"></i> <span>Activity Log</span>
+        </div>
+
+        <div class="heatmap-grid" id="heatmap"></div>
+
+        <div class="stats-container">
+            <div class="stat-item">
+                <span class="stat-label">Day Streak</span>
+                <span class="stat-value" id="val-curr-streak">0</span>
+            </div>
+            
+            <div class="stat-item">
+                <span class="stat-label">Session</span>
+                <span class="stat-value" id="val-session-count">0 / 4</span>
+            </div>
+
+            <div class="stat-item">
+                <span class="stat-label">Today</span>
+                <span class="stat-value" id="val-today">0m</span>
+            </div>
+        </div>
+    </div>
+
+    <audio id="alarm-sound" src="./small_break.mp3"></audio>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

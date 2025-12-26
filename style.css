@@ -1,0 +1,153 @@
+:root {
+    --bg-dark: #0f172a;
+    --card-bg: rgba(30, 41, 59, 0.6);
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --color-focus: #a225b5;
+    --color-short: #4cdb72;
+    --color-long: #ff8cd3;
+    --primary-color: var(--color-focus);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: 'Segoe UI', sans-serif;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+/* Card Style */
+.card {
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 24px;
+    padding: 24px;
+    width: 90%;
+    max-width: 380px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+}
+
+/* Tabs */
+.tabs-container {
+    background: rgba(0,0,0,0.2);
+    padding: 4px;
+    border-radius: 100px;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+.btn-tab {
+    flex: 1;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    padding: 8px 0;
+    border-radius: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-tab.active {
+    background-color: var(--primary-color);
+    color: white;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* Timer */
+.timer-display {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 5.5rem;
+    font-weight: 700;
+    text-align: center;
+    margin: 10px 0 30px 0;
+    color: var(--primary-color);
+    text-shadow: 0 0 30px rgba(239, 68, 68, 0.3);
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+/* Start Button */
+.btn-primary {
+    width: 100%;
+    padding: 18px;
+    background: white;
+    border: none;
+    border-radius: 18px;
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--bg-dark);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: transform 0.1s, box-shadow 0.3s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+.btn-primary:hover {
+    
+    box-shadow:  4px 2px 2px #94a3b8,
+                -4px -2px 2px #f1f5f9;
+}
+.btn-primary:active { 
+    box-shadow: inset 4px 4px 10px -4px #94a3b8,
+                inset -4px -4px 10px -4px #f1f5f9;
+}
+
+/* Heatmap Grid */
+.heatmap-grid {
+    display: grid;
+    grid-template-rows: repeat(7, 1fr);
+    grid-auto-flow: column;
+    gap: 5px;
+    direction: rtl;
+    overflow-x: auto;
+    height: 120px;
+    padding: 12px;
+    border-radius: 16px;
+    background-color: rgba(15, 23, 42, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: inset 4px 4px 10px rgba(0, 0, 0, 0.6), inset -2px -2px 8px rgba(255, 255, 255, 0.05);
+}
+
+.heatmap-cell {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    background-color: #334155;
+    transition: all 0.3s ease;
+}
+.level-1 { background-color: var(--primary-color); opacity: 0.2; }
+.level-2 { background-color: var(--primary-color); opacity: 0.7; }
+.level-3 { background-color: var(--primary-color); opacity: 1; box-shadow: 0 0 5px var(--primary-color); }
+
+/* Stats */
+.stats-container {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+.stat-item { text-align: center; flex: 1; }
+.stat-label { display: block; font-size: 0.7rem; color: var(--text-muted); margin-bottom: 5px; text-transform: uppercase;}
+.stat-value { font-size: 1.1rem; font-weight: 700; color: white; }
